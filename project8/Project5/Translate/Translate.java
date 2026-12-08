@@ -195,13 +195,16 @@ public class Translate implements Absyn.TreeVisitor
 
     public Exp visit(Absyn.IfStmt s)
     {
+        Label t = new Label();
+        Label f = new Label();
+        Label join = new Label();
         Exp cond = s.cond.accept(this);
         Exp thenExp = s.thenStmt.accept(this);
         Exp elseExp = new Nx(null);
         if (s.elseStmt != null) {
             elseExp = s.elseStmt.accept(this);
         }
-        return new IfThenElseExp(cond, thenExp, elseExp);
+        return new IfThenElseExp(cond, thenExp, elseExp, t, f, join);
     }
 
     public Exp visit(Absyn.WhileStmt s)

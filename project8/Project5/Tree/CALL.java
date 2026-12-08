@@ -23,6 +23,8 @@ public class CALL extends Exp
         k.addAll(args);
         return k;
     }
+    public Temp accept(CodeVisitor v) { return v.visit(this); }
+
     public Exp build(LinkedList<Exp> kids) {
         return new CALL(kids.get(0), new LinkedList<Exp>(kids.subList(1, kids.size())));
     }

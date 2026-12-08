@@ -14,6 +14,7 @@ public class EXP extends Stm
     public Exp exp; 
     public EXP(Exp e) { exp=e; }
     public void accept(IntVisitor v, int d) { v.visit(this, d); }
+    public void accept(CodeVisitor v) { v.visit(this); }
 
     public LinkedList<Exp> kids() {
         LinkedList<Exp> k = new LinkedList<Exp>();

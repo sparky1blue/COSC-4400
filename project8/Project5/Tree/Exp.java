@@ -12,6 +12,9 @@ public abstract class Exp implements Hospitable
 {
     public abstract void accept(IntVisitor v, int d);
 
+    
+    public abstract Temp accept(CodeVisitor v);
+
     public abstract LinkedList<Exp> kids();
 
     public abstract Exp build(LinkedList<Exp> kids);

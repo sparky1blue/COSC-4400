@@ -12,6 +12,8 @@ abstract public class Stm implements Hospitable
 {
     public abstract void accept(IntVisitor v, int d);
 
+    public abstract void accept(CodeVisitor v);
+
     public abstract LinkedList<Exp> kids();
 
     public abstract Stm build(LinkedList<Exp> kids);

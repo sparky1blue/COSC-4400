@@ -13,6 +13,8 @@ import java.util.List;
 
 public class IfThenElseExp extends Exp {
     Exp cond, trueExp, falseExp;
+	Label preT, preF, preJoin;
+
 
     private static Tree.Exp CONST(int value)  { return new Tree.CONST(value); }
     private static Tree.Exp NAME(Label label) {	return new Tree.NAME(label); }
@@ -93,15 +95,21 @@ public class IfThenElseExp extends Exp {
 				SEQ(SEQ(LABEL(t), trueExp.unCx(tt, ff)),
 					SEQ(LABEL(f), falseExp.unCx(tt, ff))));
 	}
+	IfThenElseExp(Exp cExp, Exp tExp, Exp fExp, Label lt, Label lf, Label lj) {
+        this(cExp, tExp, fExp);
+        preT = lt;
+        preF = lf;
+        preJoin = lj;
+    }
 
     Tree.Exp unEx() {
 	// TODO: Check for optimizations
         Tree.Exp tExp = trueExp.unEx();
 	Tree.Exp fExp = falseExp.unEx();
 	Temp r = new Temp();
-	Label t = new Label();
-	Label f = new Label();
-	Label join = new Label();
+	Label t = (preT != null) ? preT : new Label();
+    Label f = (preF != null) ? preF : new Label();
+    Label join = (preJoin != null) ? preJoin : new Label();
 	return ESEQ(SEQ(SEQ(cond.unCx(t, f),
 			    SEQ(SEQ(LABEL(t),
 				    SEQ(MOVE(TEMP(r), tExp),
@@ -117,10 +125,9 @@ public class IfThenElseExp extends Exp {
 	// TODO: Check for optimizations
         Tree.Stm tStm = trueExp.unNx();
         Tree.Stm fStm = falseExp.unNx();
-	Label t, f, join;
-	t = new Label();
-	f = new Label();
-	join = new Label();
+	Label t = (preT != null) ? preT : new Label();
+    Label f = (preF != null) ? preF : new Label();
+    Label join = (preJoin != null) ? preJoin : new Label();
 	tStm = SEQ(SEQ(LABEL(t), tStm), JUMP(join));
 	fStm = SEQ(SEQ(LABEL(f), fStm), JUMP(join));
 	return SEQ(SEQ(cond.unCx(t, f), SEQ(tStm, fStm)), LABEL(join));

@@ -22,11 +22,13 @@ MJ_JAVACCGEN = $(DEFAULT_JAVACCGEN) \
 
 ASTSRC = $(wildcard Absyn/*.java)
 
-PARSESRC = Parse/Main.java $(ASTSRC)
-
 SEMANTSRC = $(wildcard Symbol/*.java Types/*.java Semant/*.java)
 
-all:	$(PARSEDIR)/$(MJ_PARSER).java $(PARSESRC:.java=.class) $(SEMANTSRC:.java=.class)
+BACKSRC = $(wildcard Temp/*.java Tree/*.java Frame/*.java Riscv/*.java \
+                     Translate/*.java Canon/*.java Assem/*.java)
+
+all: $(PARSEDIR)/$(MJ_PARSER).java
+	${JAVAC} ${JFLAGS} Parse/Main.java $(ASTSRC) $(SEMANTSRC) $(BACKSRC)
 
 $(PARSEDIR)/$(MJ_PARSER).java: $(PARSEDIR)/$(MJ_PARSER).jj
 	cd $(PARSEDIR); ${JAVACC} $(MJ_PARSER).jj;
@@ -36,10 +38,10 @@ $(PARSEDIR)/$(MJ_PARSER).java: $(PARSEDIR)/$(MJ_PARSER).jj
 	${JAVAC} ${JFLAGS} $<
 
 clean:
-	rm -f $(PARSESRC:.java=.class) $(SEMANTSRC:.java=.class) \
-		$(MJ_JAVACCGEN) $(MJ_JAVACCGEN:.java=.class)\
-                '$(PARSEDIR)/$(MJ_PARSER)$$JJCalls.class' \
-                '$(PARSEDIR)/$(MJ_PARSER)$$LookaheadSuccess.class' 
+	rm -f $(BACKSRC:.java=.class) \
+		$(MJ_JAVACCGEN) $(MJ_JAVACCGEN:.java=.class) \
+		'$(PARSEDIR)/$(MJ_PARSER)$$JJCalls.class' \
+		'$(PARSEDIR)/$(MJ_PARSER)$$LookaheadSuccess.class'
 	find . -name "*.class" -delete
 
 realclean: clean

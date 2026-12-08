@@ -28,5 +28,6 @@ public class JUMP extends Stm
         k.add(exp);
         return k;
     }
+    public void accept(CodeVisitor v) { v.visit(this); }
     public Stm build(LinkedList<Exp> kids) { return new JUMP(kids.get(0), targets); }
 }

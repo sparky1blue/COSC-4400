@@ -69,6 +69,10 @@ public class Canon {
             return reorder(rest);
         }
         ESEQ aa = do_exp(a);
+        if (aa.exp instanceof CALL) {
+            Temp ct = new Temp();
+            aa = new ESEQ(seq(aa.stm, do_stm(new MOVE(new TEMP(ct), aa.exp))), new TEMP(ct));
+        }
         StmExpList bb = reorder(rest);
         if (commute(bb.stm, aa.exp)) {
             bb.exps.addFirst(aa.exp);
@@ -97,6 +101,7 @@ class MoveCall extends Stm {
     CALL src;
     MoveCall(TEMP d, CALL s) { dst = d; src = s; }
     public void accept(IntVisitor v, int d) { throw new Error("MoveCall.accept"); }
+    public void accept(CodeVisitor v) { throw new Error("MoveCall.accept"); }
     public LinkedList<Exp> kids() { return src.kids(); }
     public Stm build(LinkedList<Exp> kids) { return new MOVE(dst, (CALL) src.build(kids)); }
 }
@@ -105,6 +110,7 @@ class ExpCall extends Stm {
     CALL call;
     ExpCall(CALL c) { call = c; }
     public void accept(IntVisitor v, int d) { throw new Error("ExpCall.accept"); }
+    public void accept(CodeVisitor v) { throw new Error("ExpCall.accept"); }
     public LinkedList<Exp> kids() { return call.kids(); }
     public Stm build(LinkedList<Exp> kids) { return new EXP(call.build(kids)); }
 }

@@ -22,5 +22,8 @@ public class BINOP extends Exp {
         k.add(right);
         return k;
     }
+
+    public Temp accept(CodeVisitor v) { return v.visit(this); }
+
     public Exp build(LinkedList<Exp> kids) { return new BINOP(binop, kids.get(0), kids.get(1)); }
 }

@@ -19,5 +19,6 @@ public class MEM extends Exp
         k.add(exp);
         return k;
     }
+    public Temp accept(CodeVisitor v) { return v.visit(this); }
     public Exp build(LinkedList<Exp> kids) { return new MEM(kids.get(0)); }
 }
